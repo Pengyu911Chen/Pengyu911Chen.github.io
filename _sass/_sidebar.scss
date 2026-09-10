@@ -75,13 +75,13 @@
   display: flex;
   justify-content: flex-start;
   align-content: flex-start;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .author__avatar {
   display: table-cell;
   vertical-align: top;
-  width: 75px;
+  width: 56px;
   // set width only, for non-square avatars
   // height: 36px;
 
@@ -93,7 +93,7 @@
 
   img {
     max-width: 175px;
-    min-width: 75px;
+    min-width: 56px;
     border-radius: 50%;
 
     @include breakpoint($large) {
@@ -129,15 +129,13 @@
 }
 
 .sidebar .author__name {
-  @include breakpoint($medium) {
-    font-size: $type-size-3;
-  }
   font-family: $sans-serif;
-  font-size: $type-size-4;
+  font-size: $type-size-5;
 }
 
 .author__bio {
   margin: 0;
+  color: mix(#fff, $text-color, 15%);
 
   @include breakpoint($large) {
     margin-top: 10px;
@@ -163,6 +161,7 @@
 
   @include breakpoint($large) {
     display: block;
+    margin-left: 0;
   }
 
   button {
@@ -235,6 +234,7 @@
 
   li {
     white-space: nowrap;
+    margin-bottom: 0.35em;
   }
 
   a {
@@ -244,7 +244,7 @@
     padding-top: 2px;
     padding-bottom: 2px;
     color: inherit;
-    font-size: $type-size-5;
+    font-size: inherit;
     text-decoration: none;
 
     &:hover {
@@ -254,8 +254,8 @@
 }
 
 .author__urls_sm{
-  padding: .25em;
-  font-size: 1.75em;
+  padding: .15em 0;
+  font-size: 1.25em;
   display: block;
   a {
     color: inherit;

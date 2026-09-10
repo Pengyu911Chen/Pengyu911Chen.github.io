@@ -1,0 +1,74 @@
+---
+layout: compress
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    {% include head.html %}
+    {% include head/custom.html %}
+  </head>
+
+  <body>
+    <div class="sl-site">
+      <nav class="sl-nav">
+        <a class="sl-nav__brand" href="/" target="_self">
+          <img src="/images/yeah.jpg" alt="Pengyu Chen">
+          <h1>Pengyu Chen</h1>
+        </a>
+        <div class="sl-nav__links">
+          <a href="/" target="_self">Home</a>
+          <a href="/#research" target="_self">Research</a>
+          <a href="/#invited-talk" target="_self">Invited Talk</a>
+        </div>
+      </nav>
+
+      <main>
+        <section class="sl-section sl-project-detail">
+          <a class="sl-back-link" href="{{ page.back_href | default: '/#research' }}" target="_self">{{ page.back_label | default: 'Back to Research' }}</a>
+
+          <div class="sl-project-detail__header">
+            <p class="sl-muted">{{ page.project_meta }}</p>
+            <h2>{{ page.title }}</h2>
+            <p>{{ page.summary }}</p>
+          </div>
+
+          <div class="sl-project-detail__media">
+            <img src="{{ page.image }}" alt="{{ page.title }}">
+          </div>
+
+          <div class="sl-project-detail__grid">
+            <article class="sl-detail-panel sl-detail-panel--wide">
+              <h3>Overview</h3>
+              {{ content }}
+            </article>
+
+            <article class="sl-detail-panel">
+              <h3>{{ page.focus_title | default: 'Research Focus' }}</h3>
+              <ul>
+                {% for item in page.focus %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </article>
+
+            <article class="sl-detail-panel">
+              <h3>{{ page.outputs_title | default: 'Planned Outputs' }}</h3>
+              <ul>
+                {% for item in page.outputs %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="sl-footer">
+        &copy; 2026 Pengyu Chen. All Rights Reserved.
+      </footer>
+    </div>
+
+    {% include scripts.html %}
+  </body>
+</html>

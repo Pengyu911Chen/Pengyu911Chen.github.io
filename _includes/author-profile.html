@@ -16,9 +16,6 @@
   <div class="author__urls-wrapper">
     <!-- <button class="btn btn--inverse">More Info & Contact</button> -->
     <ul class="author__urls social-icons">
-      {% if site.description %}
-        <li><div style="white-space: normal; margin-bottom: 1em;">{{ site.description }}</div></li>
-      {% endif %}
       {% if author.location %}
         <li><i class="fa fa-fw fa-map-marker" aria-hidden="true"></i> {{ author.location }}</li>
       {% endif %}
@@ -47,7 +44,14 @@
         <li><a href="https://plus.google.com/+{{ author.google_plus }}"><i class="fab fa-fw fa-google-plus" aria-hidden="true"></i> Google+</a></li>
       {% endif %}
       {% if author.linkedin %}
-        <li><a href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
+        {% if author.linkedin contains "://" %}
+          {% assign linkedin_url = author.linkedin %}
+        {% elsif author.linkedin contains "linkedin.com" %}
+          {% assign linkedin_url = "https://" | append: author.linkedin %}
+        {% else %}
+          {% assign linkedin_url = "https://www.linkedin.com/in/" | append: author.linkedin %}
+        {% endif %}
+        <li><a href="{{ linkedin_url }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i> LinkedIn</a></li>
       {% endif %}
       {% if author.dblp %}
         <li><a href="{{ author.dblp }}"><i class="ai ai-dblp ai-fw" aria-hidden="true"></i> DBLP</a></li>
@@ -117,7 +121,10 @@
       {% endif %}
       {% if author.wikipedia %}
         <li><a href="https://en.wikipedia.org/wiki/User:{{ author.wikipedia }}"><i class="fab fa-fw fa-wikipedia-w" aria-hidden="true"></i> Wikipedia</a></li>
-{% endif %}
+      {% endif %}
+      {% if author.Bilibili %}
+        <li><a href="{{ author.Bilibili }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i> Bilibili</a></li>
+      {% endif %}
     </ul>
       <div class="author__urls_sm">
       {% if author.uri %}
@@ -142,7 +149,14 @@
         <a href="https://plus.google.com/+{{ author.google_plus }}"><i class="fab fa-fw fa-google-plus" aria-hidden="true"></i></a>
       {% endif %}
       {% if author.linkedin %}
-        <a href="https://www.linkedin.com/in/{{ author.linkedin }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i></a>
+        {% if author.linkedin contains "://" %}
+          {% assign linkedin_url = author.linkedin %}
+        {% elsif author.linkedin contains "linkedin.com" %}
+          {% assign linkedin_url = "https://" | append: author.linkedin %}
+        {% else %}
+          {% assign linkedin_url = "https://www.linkedin.com/in/" | append: author.linkedin %}
+        {% endif %}
+        <a href="{{ linkedin_url }}"><i class="fab fa-fw fa-linkedin" aria-hidden="true"></i></a>
       {% endif %}
       {% if author.dblp %}
         <a href="{{ author.dblp }}"><i class="ai ai-dblp ai-fw" aria-hidden="true"></i></a>
@@ -212,6 +226,9 @@
       {% endif %}
       {% if author.wikipedia %}
         <a href="https://en.wikipedia.org/wiki/User:{{ author.wikipedia }}"><i class="fab fa-fw fa-wikipedia-w" aria-hidden="true"></i></a>
+      {% endif %}
+      {% if author.Bilibili %}
+        <a href="{{ author.Bilibili }}"><i class="fas fa-fw fa-link" aria-hidden="true"></i></a>
       {% endif %}
     </div>
   </div>
