@@ -31,6 +31,12 @@ layout: compress
             <p class="sl-muted">{{ page.project_meta }}</p>
             <h2>{{ page.title }}</h2>
             <p>{{ page.summary }}</p>
+            {% if page.github_url %}
+              <a class="sl-action-link" href="{{ page.github_url }}" target="_blank" rel="noopener noreferrer">
+                <i class="fab fa-github" aria-hidden="true"></i>
+                GitHub
+              </a>
+            {% endif %}
           </div>
 
           <div class="sl-project-detail__media">

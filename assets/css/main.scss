@@ -561,6 +561,27 @@ h1:before, .anchor:before {
     }
 }
 
+.sl-action-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: fit-content;
+    margin-top: 0.25rem;
+    padding: 0.5rem 0.8rem;
+    color: #fff !important;
+    background: #24292f;
+    border-radius: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+
+    &:hover {
+        color: #fff !important;
+        background: #820000;
+    }
+}
+
 .sl-research-area__text {
     @include breakpoint($large) {
         width: 50%;

@@ -166,6 +166,10 @@ redirect_from:
           <h4><a href="/projects/deep-rl-micro-uav/" target="_self">Deep Reinforcement Learning for Micro-UAV low-level Controller</a></h4>
           <p class="sl-muted">2025 Preprint</p>
           <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
+          <a class="sl-action-link" href="https://github.com/Pengyu911Chen/The-Control-Strategy-of-QUAV-Based-on-Deep-Reinforcement-Learning" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github" aria-hidden="true"></i>
+            GitHub
+          </a>
         </div>
       </div>
 

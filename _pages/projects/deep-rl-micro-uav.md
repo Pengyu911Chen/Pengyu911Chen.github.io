@@ -4,6 +4,7 @@ permalink: /projects/deep-rl-micro-uav/
 title: "Deep Reinforcement Learning for Micro-UAV low-level Controller"
 project_meta: "2025 Preprint"
 image: "/images/ppo_drone.jpg"
+github_url: "https://github.com/Pengyu911Chen/The-Control-Strategy-of-QUAV-Based-on-Deep-Reinforcement-Learning"
 summary: "A reinforcement learning project for low-level micro-UAV control, with emphasis on robust policy learning and sim-to-real considerations."
 focus:
   - "Low-level policy learning for micro-UAV dynamics"
