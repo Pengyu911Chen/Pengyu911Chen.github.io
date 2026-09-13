@@ -165,7 +165,7 @@ redirect_from:
         <div class="sl-project__content">
           <h4><a href="/projects/deep-rl-micro-uav/" target="_self">Deep Reinforcement Learning for Micro-UAV low-level Controller</a></h4>
           <p class="sl-muted">2025 Preprint</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
+          <p>Two-stage PPO-based low-level quadrotor controller using a Gaussian actor, quaternion state input, mirror-symmetric learning, imitation guidance, and MuJoCo Crazyflie simulation.</p>
           <a class="sl-action-link" href="https://github.com/Pengyu911Chen/The-Control-Strategy-of-QUAV-Based-on-Deep-Reinforcement-Learning" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-github" aria-hidden="true"></i>
             GitHub
@@ -180,7 +180,7 @@ redirect_from:
         <div class="sl-project__content">
           <h4><a href="/projects/microwave-sensing/" target="_self">Microwave Sensing Mechanism of Water Content in Oil-Water Two-Phase Flow using Electromagnetic Metamaterials</a></h4>
           <p class="sl-muted">Tianjin University 2025</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
+          <p>Microwave photonic-crystal resonant sensing project for water-holdup estimation in oil-water two-phase flow through bandgap shifts and transmission-loss bandwidth features.</p>
         </div>
       </div>
 
@@ -207,7 +207,7 @@ redirect_from:
         <div class="sl-project__content">
           <h4><a href="/talks/microwave-sensor-multiphase-flow/" target="_self">Microwave sensor for multiphase flow</a></h4>
           <p class="sl-muted">Sichuan University 2024</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
+          <p>Invited talk on microwave photonic-crystal sensing for multiphase-flow measurement, covering sensor structure, electromagnetic response, and water-cut inversion.</p>
         </div>
       </div>
     </section>
