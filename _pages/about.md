@@ -49,7 +49,7 @@ redirect_from:
           </div>
 
           <p>
-            Hi, Im Pengyu Chen (陈鹏宇). I am currently an M.S. student in Electrical and Computer Engineering at Johns Hopkins University, where I am affiliated with the Autonomous Control and Exploration Lab at the Laboratory for Computational Sensing and Robotics (LCSR) under the mentorship of Prof.Abhishek Cauligi and Prof.Claude Wang.
+            Hi, Im Pengyu Chen (陈鹏宇). I am currently an M.S. student in Electrical and Computer Engineering at Johns Hopkins University, where I am affiliated with the Autonomous Control and Exploration Lab at the Laboratory for Computational Sensing and Robotics (LCSR) under the mentorship of Prof.Abhishek Cauligi and Prof.Tinoosh Mohsenin.
           </p>
 
           <p>
