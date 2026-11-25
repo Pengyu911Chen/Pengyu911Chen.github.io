@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Pengyu Chen"
-description              : "Focus on Physical AI for Autonomous UAVs: Spatial Reasoning, Real-time Decision and Learning-based Control."
+description              : 
 repository               : "Pengyu911Chen/Pengyu911Chen.github.io"
 google_scholar_stats_use_cdn : true
 
@@ -65,8 +65,13 @@ include:
   - _pages
   - files
 exclude:
+  - .codex-sites
+  - jekyll-serve.log
+  - jekyll-serve.err.log
   - docs
   - google_scholar_crawler
+  - _pages/projects/ACMPC_SPLINE
+  - "*.pptx"
   - "*.sublime-project"
   - "*.sublime-workspace"
   - .asset-cache

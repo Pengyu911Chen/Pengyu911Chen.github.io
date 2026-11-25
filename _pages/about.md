@@ -105,56 +105,34 @@ redirect_from:
 
       <div class="sl-project">
         <div class="sl-project__image">
-          <img src="/images/500x300.png" alt="3D Spatial Reasoning for Long-Horizon Autonomous Drone Navigation in Unknown Indoor Environments">
+          <img src="/images/Spato-Semantic%20Exploration/frontpage.png" alt="Unified Spatio-Semantic Scene Graph for Autonomous Exploration">
         </div>
         <div class="sl-project__content">
-          <h4><a href="/projects/3d-spatial-reasoning/" target="_self">3D Spatial Reasoning for Long-Horizon Autonomous Drone Navigation in Unknown Indoor Environments</a></h4>
-          <p class="sl-muted">JHU 2026</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
+          <h4><a href="/projects/3d-spatial-reasoning/" target="_self">Unified Spatio-Semantic Scene Graph for Autonomous Exploration</a></h4>
+          <p class="sl-muted">JHU ACE LAB 2026 · M.S. Thesis</p>
+          <p>A drone explores unknown buildings while building one graph of convex free-space polytopes whose faces carry frontiers, semantic labels, and connectivity, so exploration, semantic mapping, motion planning, and spatial memory share a single map.</p>
         </div>
       </div>
 
       <div class="sl-project">
         <div class="sl-project__image">
-          <img src="/images/500x300.png" alt="Polytope-based Spatial Memory Representation">
+          <img src="/images/ACMPC_UAV/framework.png" alt="Learning Agile Flight with AC-MPC and Flow Policies">
         </div>
         <div class="sl-project__content">
-          <h4><a href="/projects/polytope-spatial-memory/" target="_self">Polytope-based Spatial Memory Representation</a></h4>
+          <h4><a href="/projects/flow-policy-mpc/" target="_self">Learning Agile Flight with AC-MPC and Flow Policies</a></h4>
           <p class="sl-muted">JHU 2026</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
+          <p>A flow-based generative policy produces cost maps for a differentiable MPC solver, completing a full roll-flip and dive-flip maneuver with an FPV quadrotor in MuJoCo simulation.</p>
         </div>
       </div>
 
       <div class="sl-project">
         <div class="sl-project__image">
-          <img src="/images/500x300.png" alt="Face-aware Polytope Generation Algorithm and Safe Corridor Generation">
+          <img src="/images/ACMPC_SPLINE/pipeline.png" alt="Actor-Critic MPC with Bernstein-Polynomial Cost Maps">
         </div>
         <div class="sl-project__content">
-          <h4><a href="/projects/face-aware-polytope/" target="_self">Face-aware Polytope Generation Algorithm and Safe Corridor Generation</a></h4>
-          <p class="sl-muted">JHU 2026</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
-        </div>
-      </div>
-
-      <div class="sl-project">
-        <div class="sl-project__image">
-          <img src="/images/500x300.png" alt="Learning-based Stage-varying MPC control for Quadrotor">
-        </div>
-        <div class="sl-project__content">
-          <h4><a href="/projects/stage-varying-mpc/" target="_self">Learning-based Stage-varying MPC control for Quadrotor</a></h4>
-          <p class="sl-muted">JHU 2026</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
-        </div>
-      </div>
-
-      <div class="sl-project">
-        <div class="sl-project__image">
-          <img src="/images/500x300.png" alt="Flow Policy Differentiable MPC control for Quadrotor">
-        </div>
-        <div class="sl-project__content">
-          <h4><a href="/projects/flow-policy-mpc/" target="_self">Flow Policy Differentiable MPC control for Quadrotor</a></h4>
-          <p class="sl-muted">JHU 2026</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
+          <h4><a href="/projects/acmpc-bernstein/" target="_self">Actor-Critic MPC with Bernstein-Polynomial Cost Maps</a></h4>
+          <p class="sl-muted">JHU ACE LAB 2026</p>
+          <p>The AC-MPC actor predicts smooth Bernstein-polynomial cost curves and a learned reference over the MPC horizon instead of per-stage costs. This cuts the action dimension from 840 to 85 and learns an obstacle fly-through task with about 12× fewer samples at the same horizon.</p>
         </div>
       </div>
 
@@ -186,12 +164,12 @@ redirect_from:
 
       <div class="sl-project">
         <div class="sl-project__image">
-          <img src="/images/500x300.png" alt="STM32 Micro-controller for Driving simulation">
+          <img src="/images/STM32/overview.png" alt="STM32 Micro-controller for Driving simulation">
         </div>
         <div class="sl-project__content">
           <h4><a href="/projects/stm32-driving-simulation/" target="_self">STM32 Micro-controller for Driving simulation</a></h4>
-          <p class="sl-muted">CVPR 2016</p>
-          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.</p>
+          <p class="sl-muted">The Simulation Innovation Application Competition (SIAC)</p>
+          <p>Lightweight driving simulator in which dual STM32 controllers send driver commands over a serial link to a vehicle model in a 3D Simulink environment.</p>
         </div>
       </div>
 

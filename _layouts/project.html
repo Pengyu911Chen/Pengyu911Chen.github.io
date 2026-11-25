@@ -39,7 +39,7 @@ layout: compress
             {% endif %}
           </div>
 
-          <div class="sl-project-detail__media">
+          <div class="sl-project-detail__media"{% if page.image_max_width %} style="max-width: {{ page.image_max_width }}"{% endif %}>
             <img src="{{ page.image }}" alt="{{ page.title }}">
           </div>
 
@@ -49,6 +49,7 @@ layout: compress
               {{ content }}
             </article>
 
+            {% if page.focus %}
             <article class="sl-detail-panel">
               <h3>{{ page.focus_title | default: 'Research Focus' }}</h3>
               <ul>
@@ -57,7 +58,9 @@ layout: compress
                 {% endfor %}
               </ul>
             </article>
+            {% endif %}
 
+            {% if page.outputs %}
             <article class="sl-detail-panel">
               <h3>{{ page.outputs_title | default: 'Planned Outputs' }}</h3>
               <ul>
@@ -66,6 +69,7 @@ layout: compress
                 {% endfor %}
               </ul>
             </article>
+            {% endif %}
           </div>
         </section>
       </main>

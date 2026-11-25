@@ -1,368 +1,175 @@
 ---
 layout: project
 permalink: /projects/deep-rl-micro-uav/
-title: "Deep Reinforcement Learning for Micro-UAV low-level Controller"
-project_meta: "2025 Preprint"
-image: "/images/ppo_drone.jpg"
+title: "Deep Reinforcement Learning for UAV low-level Controller"
+project_meta: "2026 Preprint Workshop"
+image: "/images/DL_UAV/Front_page.png"
 github_url: "https://github.com/Pengyu911Chen/The-Control-Strategy-of-QUAV-Based-on-Deep-Reinforcement-Learning"
-summary: "A two-stage stochastic actor-critic controller for lightweight quadrotor tracking, combining PPO, Gaussian policies, mirror-symmetric learning, imitation guidance, and motor mixing."
-focus:
-  - "End-to-end low-level thrust and torque control for micro-UAV tracking"
-  - "Two-stage PPO training with self-imitation and mirror-symmetric learning"
-  - "Quaternion-based state representation and actuator-feasible motor mixing"
-outputs:
-  - "13-dimensional state input and 4-dimensional Gaussian action policy"
-  - "MuJoCo Crazyflie 2.1 simulation with parallel rollout workers"
-  - "Circular and helical waypoint-tracking evaluation"
+summary: "Tianjin University, working with Prof.Chaofang Hu"
 ---
 
-This project develops a low-level neural controller for a lightweight quadrotor using deep reinforcement learning. The controller is trained directly through simulator interaction instead of relying on a conventional controller or a model-based warm start. The final policy outputs total thrust and body torques, which are converted into physically feasible motor speeds through a motor-mixing module.
 
-The method uses a two-stage stochastic actor-critic pipeline. Stage I learns stable short-range tracking and hovering behavior under conservative action scaling. Stage II relaxes the maneuver constraints and uses the Stage I policy as an expert-like prior, allowing the controller to explore more aggressive lateral tracking while maintaining stability.
 
-### Reinforcement Learning Objective
+Can one neural network replace the low-level controller of a quadrotor without borrowing stability from a classical controller during training? We propose a dual-stage, self-imitation reinforcement learning framework that uses no classical controller as a teacher. It achieves centimeter-level tracking accuracy, and we offer four recommendations for keeping training stable.
 
-The control problem is modeled as a Markov decision process. A stochastic policy \(\pi_\theta(a \mid s)\) is optimized to maximize the expected discounted return:
+Quadrotor low-level tracking control is extremely action-sensitive. One poor action can amplify into a crash, and a crash gives the learner almost no useful gradient. Many existing methods therefore rely on a conventional controller or MPC for guidance during training as a teacher, which ties the learned policy to that teacher. This project removes the external teacher and makes the policy stabilize its own training.
 
-$$
-J(\theta)=\mathbb{E}_{\pi_\theta}\left[\sum_{t=0}^{\infty}\gamma^t r_t\right],
-$$
+### Pipeline
 
-with gradient-ascent update
+The actor maps a 13-dimensional state (position error, quaternion, linear and angular velocity) to a Gaussian distribution over total thrust and three body torques. A motor mixer, described below, converts four output commands into feasible motor speeds. Actor and critic are trained with PPO across 8 parallel simulation workers, using a Crazyflie 2.1 model as an example in MuJoCo.
 
-$$
-\theta_{k+1}=\theta_k+\alpha\nabla_\theta J(\theta_k).
-$$
+<figure class="sl-figure">
+  <img src="/images/DL_UAV/Framework.png" alt="Actor and critic networks, actor-critic iteration, and the parallel on-policy training loop">
+  <figcaption>Actor-Critic networks and the on-policy training loop with parallel workers.</figcaption>
+</figure>
 
-Using the policy-gradient theorem,
+### Four key design decisions make training process stable:
 
-$$
-\nabla_\theta J(\theta)=
-\mathbb{E}_{\pi_\theta}\left[
-\nabla_\theta \log \pi_\theta(a \mid s) Q^{\pi_\theta}(s,a)
-\right].
-$$
+- **The policy teaches itself.** Stage I learns to reach a nearby waypoint with thrust and torque outputs scaled down by an order of magnitude, which keeps early training stable and easy. Stage II relaxes that limit for a harder lateral waypoint, using the frozen Stage I policy as the imitation reference to keep the early, high-variance phase stable and the training effective.
+- **Symmetry is built into training.** A quadrotor's actuation is inherently symmetric about its rotation axes, so mirrored maneuvers should produce mirrored policy outputs. A left maneuver and a right maneuver form one such pair, and a mirror loss requires the policy to act consistently on both. This improves generalization across symmetric flight conditions without extra simulator interaction.
+- **Attitude is represented by quaternions.** In learning-based methods, neural networks tend to learn smooth, low-frequency signals. Attitude is critical information for a UAV, so the quality of this input largely determines how well the policy learns. Unlike Euler angles, quaternions have no singularities. They also attenuate high-frequency gyro energy by roughly \\(1/\nu^2\\) at frequency \\(\nu\\), which gives the network a smoother signal to learn from.
+- **Holding the thrust is priority during training.** Dynamic mixers have received little study in UAV research and are especially overlooked in learning-based methods. Yet power allocation is critical in the high-variance early phase of exploration, when a poor policy often pushes motor speeds into saturation and loss of control is the norm. Many studies treat attitude stabilization as the key. I argue that in learning-based methods, holding thrust matters most. Put simply, keeping the vehicle in the air comes first.
 
-To account for the geometry of the policy distribution, the Fisher information matrix is
+<div class="sl-figure-row sl-figure-row--equal">
+  <figure class="sl-figure">
+    <img src="/images/DL_UAV/self-imitation.png" alt="The frozen first-stage policy supervises the second-stage policy through an imitation loss">
+    <figcaption>Self-imitation: the frozen Stage I policy guides Stage II.</figcaption>
+  </figure>
+  <figure class="sl-figure">
+    <img src="/images/DL_UAV/mirror_learning.png" alt="A training action and its mirrored action on the simulated Crazyflie">
+    <figcaption>Mirror learning: each action has a symmetric counterpart.</figcaption>
+  </figure>
+</div>
 
-$$
-F(\theta)=
-\mathbb{E}_{\pi_\theta}\left[
-\nabla_\theta\log\pi_\theta(a\mid s)
-\nabla_\theta\log\pi_\theta(a\mid s)^\top
-\right].
-$$
 
-The trust-region policy optimization surrogate is
+### Why Quaternions are better than Euler Angles
 
-$$
-\max_\theta\;
-\mathbb{E}_{s,a\sim\pi_{\theta_{\mathrm{old}}}}
-\left[
-\frac{\pi_\theta(a\mid s)}
-{\pi_{\theta_{\mathrm{old}}}(a\mid s)}
-A_{\pi_{\mathrm{old}}}(s,a)
-\right],
-$$
-
-subject to
+The choice of attitude input comes down to how its energy is distributed across frequency. Quaternion kinematics integrate the body rate:
 
 $$
-\mathbb{E}_{s\sim\pi_{\theta_{\mathrm{old}}}}
-\left[
-D_{\mathrm{KL}}\left(
-\pi_{\theta_{\mathrm{old}}}(\cdot\mid s)\Vert
-\pi_\theta(\cdot\mid s)
-\right)
-\right]\le\delta.
+\dot{\mathbf{q}}(t) = \frac{1}{2}\,\Omega(\boldsymbol{\omega}(t))\,\mathbf{q}(t)
 $$
 
-The KL constraint is locally approximated by
+For small attitude changes, the vector part of the quaternion is about half the rotation angle, so \\(\dot{\mathbf{q}}_v(t) \approx \tfrac{1}{2}\boldsymbol{\omega}(t)\\). In the frequency domain, this integration becomes a factor of \\(1/(j\nu)\\). Squaring its magnitude gives the power spectral density (PSD), which describes how signal energy is spread across frequency:
 
 $$
-\mathbb{E}\left[D_{\mathrm{KL}}(\pi_{\theta_{\mathrm{old}}}\Vert\pi_\theta)\right]
-\approx
-\frac{1}{2}
-(\theta-\theta_{\mathrm{old}})^\top
-F(\theta_{\mathrm{old}})
-(\theta-\theta_{\mathrm{old}}).
+\mathbf{Q}_v(j\nu) \approx \frac{1}{2}\cdot\frac{1}{j\nu}\,\mathbf{W}(j\nu)
+\quad\Rightarrow\quad
+\mathrm{PSD}_{q_v}(\nu) \approx \frac{1}{4\nu^2}\,\mathrm{PSD}_{\omega}(\nu)
 $$
 
-### State and Policy Representation
+Here \\(\mathbf{W}(j\nu)\\) is the Fourier transform of the angular velocity. Disturbances such as turbulence appear mainly as high-frequency energy in the gyro signal, and this relation suppresses that energy by \\(1/\nu^2\\) in the quaternion. The result is a smooth input dominated by low frequencies, which neural networks fit more easily because of their spectral bias. Euler angles, by contrast, add discontinuities and high-frequency spikes near gimbal lock, which makes the learning problem harder.
 
-The network input contains 13 state values: three position-error terms, a four-element quaternion attitude representation, linear velocity, and angular velocity. Quaternions are used instead of Euler angles to avoid singularities and reduce high-frequency discontinuities in the learning signal.
+The training results support this choice. Both runs below are Stage I training toward the waypoint (0.25, 0.25, 0.60). The Euler baseline also removes mirror learning.
 
-A unit quaternion is
+<div class="sl-figure-row">
+  <figure class="sl-figure">
+    <img src="/images/DL_UAV/stage1_aligned.png" alt="Stage I training with quaternion input: reward climbs to about 17,500 and the vehicle settles near the waypoint on all three axes">
+    <figcaption>Quaternion input, Stage I. Reward reaches about 17,500, and the vehicle settles within about 2 cm of the target on each axis.</figcaption>
+  </figure>
+  <figure class="sl-figure">
+    <img src="/images/DL_UAV/stage1_Euler_aligned.png" alt="Stage I training with Euler-angle input: reward plateaus below about 1,850 and the position oscillates without reaching the waypoint">
+    <figcaption>Euler-angle input without mirror learning, Stage I (3,000 iterations shown). Reward stays below about 1,850, and the position never settles.</figcaption>
+  </figure>
+</div>
+
+The Euler curve looks steadier late in training, but only because it has plateaued. Under this reward definition, a policy that truly stabilizes the vehicle should hold above roughly 10,000, and the Euler baseline stays about an order of magnitude below the quaternion policy. 
+
+### Why Train Altitude First, Then Large Lateral Offsets
+
+A large lateral offset is the risky part of learning to fly. Reaching an off-axis waypoint requires large roll and pitch angles, and the vehicle must recover its attitude in advance as it approaches the target. If it explores aggressively and fails to recover, it can leave the flight boundary or crash. An early crash can also destabilize the simulator and produce invalid gradients.
+
+Training therefore separates the two problems:
+
+- **Stage I, altitude first.** The waypoint, such as (0.25, 0.25, 0.60), asks for a 0.5 m climb from the 0.1 m start height but only a small lateral move, so large attitude angles are not needed. With scaled-down actions, the policy learns stable thrust and hovering at the target altitude.
+- **Stage II, large lateral offset.** The lateral target doubles to (0.50, 0.50, 0.60) and the action scaling is removed. The frozen Stage I policy acts as the imitation reference and keeps exploration near stable behavior. Its weight stays at 0.4 so that it does not dominate once the new policy begins to stabilize, and PPO's trust region continues to bound each update.
+
+<div class="sl-figure-row">
+  <figure class="sl-figure">
+    <img src="/images/DL_UAV/stage1_aligned.png" alt="Stage I reward stays volatile until about iteration 3,300, with lateral position settling about 2 cm short of the 0.25 m target">
+    <figcaption>Stage I. High reward arrives late, at around iteration 3,300, and x and y settle about 2 cm short of the target.</figcaption>
+  </figure>
+  <figure class="sl-figure">
+    <img src="/images/DL_UAV/stage2_quaternion_aligned.png" alt="Stage II reward rises to about 15,000 by around iteration 700, with x and y settling at the 0.5 m target">
+    <figcaption>Stage II with self-imitation and mirror-learning. Reward passes about 15,000 by around iteration 700, and x and y settle at the target.</figcaption>
+  </figure>
+</div>
+
+
+### Motor Mixer: Holding Thrust First
+
+The policy outputs a total thrust \\(T\\) and three body torques, but the vehicle can only execute four motor speeds. The mixer performs this conversion. Its core job is to **keep the commanded thrust intact when the motors run out of headroom**. This matters on a vehicle with a thrust-to-weight ratio of only 1.94, where hovering already uses about half of the available thrust. If saturation were simply clipped, a large torque command would also change the total thrust and the vehicle would lose altitude.
+
+The wrench and the squared motor speeds are related by the allocation matrix, where \\(C_t\\) is the thrust coefficient, \\(C_d\\) the drag coefficient, and \\(L\\) the arm length:
 
 $$
-q=\begin{bmatrix}q_w&q_x&q_y&q_z\end{bmatrix}^\top,
-$$
-
-and the angle-axis form is
-
-$$
-q=
+\begin{bmatrix} T \\ M_x \\ M_y \\ M_z \end{bmatrix}
+=
 \begin{bmatrix}
-\cos\frac{\theta}{2}&
-u_x\sin\frac{\theta}{2}&
-u_y\sin\frac{\theta}{2}&
-u_z\sin\frac{\theta}{2}
-\end{bmatrix}^{\top}.
-$$
-
-The quaternion kinematics follow
-
-$$
-\dot{q}(t)=\frac{1}{2}\Omega(\omega(t))q(t).
-$$
-
-Under small-angle assumptions,
-
-$$
-q_v(t)\approx\frac{1}{2}\theta(t),\qquad
-\dot{q}_v(t)\approx\frac{1}{2}\omega(t),
-$$
-
-and in the frequency domain,
-
-$$
-Q_v(j\omega)\approx\frac{1}{2}\frac{1}{j\omega}\Omega(j\omega),
-$$
-
-which gives the power spectral density relation
-
-$$
-\mathrm{PSD}_{q_v}(\omega)\approx
-\frac{1}{4\omega^2}\mathrm{PSD}_{\omega}(\omega).
-$$
-
-The actor outputs a four-dimensional Gaussian policy:
-
-$$
-a\sim\pi(a\mid s)=\mathcal{N}(\mu(s),\Sigma),
-$$
-
-where
-
-$$
-\Sigma=
-\begin{bmatrix}
-\sigma_1^2&0&0&0\\
-0&\sigma_2^2&0&0\\
-0&0&\sigma_3^2&0\\
-0&0&0&\sigma_4^2
-\end{bmatrix},
-\qquad
-\mu(s)=\tanh(W_{\mathrm{out}}h(s)).
-$$
-
-Each action channel is sampled as
-
-$$
-a_i=\mu_i(s)+\sigma_i\epsilon_i,\qquad
-\epsilon_i\sim\mathcal{N}(0,1).
-$$
-
-Both actor and critic use two hidden layers with 256 tanh units.
-
-### Motor Mixer
-
-The policy output is interpreted as desired total thrust and body torques \(u=[T,M_x,M_y,M_z]^\top\). These commands are mapped to motor squared speeds by
-
-$$
-\begin{bmatrix}
-T\\M_x\\M_y\\M_z
+C_t & C_t & C_t & C_t \\
+C_t L & -C_t L & -C_t L & C_t L \\
+-C_t L & -C_t L & C_t L & C_t L \\
+-C_d & C_d & -C_d & C_d
 \end{bmatrix}
-=
-M
-\begin{bmatrix}
-\omega_1^2\\\omega_2^2\\\omega_3^2\\\omega_4^2
-\end{bmatrix},
+\begin{bmatrix} \omega_1^2 \\ \omega_2^2 \\ \omega_3^2 \\ \omega_4^2 \end{bmatrix}
 $$
 
-where
+Pure thrust sets a reference level shared by all four motors, \\(\omega_{\mathrm{ref}}^2 = T/(4C_t)\\). The mixer then allocates control in order of priority:
+
+**1. Roll and pitch.** It first solves the inverse mapping with \\(M_z = 0\\), which gives a preliminary command \\(\omega_{\mathrm{xy},i}^2\\) for each motor. If any motor would exceed \\(\omega_{\max}^2\\) or fall below 0, the torque part of the command is scaled around the reference by the largest factor that fits within the limits:
 
 $$
-M=
-\begin{bmatrix}
-C_t&C_t&C_t&C_t\\
-C_tL&-C_tL&-C_tL&C_tL\\
--C_tL&-C_tL&C_tL&C_tL\\
--C_d&C_d&-C_d&C_d
-\end{bmatrix}.
-$$
-
-The nominal allocation is
-
-$$
-\omega^2=M^{-1}u.
-$$
-
-If any command violates actuator bounds,
-
-$$
-\omega_i^2>\omega_{\max}^2
-\quad\mathrm{or}\quad
-\omega_i^2<0,
-$$
-
-a scaling factor is applied:
-
-$$
-s=\min\left(
-\frac{\omega_{\max}^2-\omega_{\mathrm{ref}}}
-{\max(\omega_{xy}^2)-\omega_{\mathrm{ref}}},
-\frac{\omega_{\mathrm{ref}}}
-{\omega_{\mathrm{ref}}-\min(\omega_{xy}^2)}
-\right).
-$$
-
-The final motor speed is
-
-$$
-\omega_i=\sqrt{\max(0,\omega_i^2)}.
-$$
-
-### PPO, Value Function, and Auxiliary Losses
-
-The critic estimates the GAE return
-
-$$
-\hat{R}_t=\hat{A}_t+V_\phi(s_t),
-$$
-
-and minimizes
-
-$$
-L_{\mathrm{critic}}=
-\mathbb{E}\left[
-\left(V_\phi(s_t)-\hat{R}_t\right)^2
-\right].
-$$
-
-The PPO probability ratio is
-
-$$
-r_t(\theta)=
-\frac{\pi_\theta(a_t\mid s_t)}
-{\pi_{\theta_{\mathrm{old}}}(a_t\mid s_t)}.
-$$
-
-The clipped surrogate objective is
-
-$$
-L_{\mathrm{CLIP}}(\theta)=
-\mathbb{E}_t
-\left[
-\min\left(
-r_t(\theta)\hat{A}_t,
-\mathrm{clip}(r_t(\theta),1-\epsilon,1+\epsilon)\hat{A}_t
+s = \min\left(
+\frac{\omega_{\max}^2 - \omega_{\mathrm{ref}}^2}{\max_i \omega_{\mathrm{xy},i}^2 - \omega_{\mathrm{ref}}^2},\;
+\frac{\omega_{\mathrm{ref}}^2}{\omega_{\mathrm{ref}}^2 - \min_i \omega_{\mathrm{xy},i}^2}
 \right)
-\right].
-$$
-
-The combined optimization objective is
-
-$$
-L(\theta,\phi)=
-L_{\mathrm{CLIP}}(\theta)
--\beta_{\mathrm{ent}}L_{\mathrm{ENT}}(\theta)
-+c_{\mathrm{vf}}L_{\mathrm{VF}}(\phi).
-$$
-
-Mirror-symmetric learning augments rollouts with signed observation and action transformations:
-
-$$
-(o_t^{\mathrm{mir}},a_t^{\mathrm{mir}})
-=(M_o o_t,M_a a_t),
-$$
-
-with the equivariance condition
-
-$$
-\pi(o)\approx M_a\pi(M_o o).
-$$
-
-The mirror loss is
-
-$$
-L_{\mathrm{mirror}}=
-\left\lVert
-\pi(o)-M_a\pi(M_o o)
-\right\rVert_2^2.
-$$
-
-The second-stage imitation loss uses the frozen Stage I policy \(\pi_{\mathrm{base}}\):
-
-$$
-L_{\mathrm{imitation}}=
-\mathbb{E}_{s\sim D}
-\left[
-\left\lVert
-\pi_\theta(s)-\pi_{\mathrm{base}}(s)
-\right\rVert^2
-\right].
-$$
-
-The final actor objective is
-
-$$
-L_{\mathrm{actor}}^{\mathrm{total}}
-=
-L_{\mathrm{PPO}}
-+\lambda_{\mathrm{mirror}}L_{\mathrm{mirror}}
-+\lambda_{\mathrm{im}}L_{\mathrm{imitation}}.
-$$
-
-### Reward Design and Training
-
-The reward encourages waypoint tracking, yaw stability, smooth actuation, safe attitude, and successful hover convergence:
-
-$$
-r_{\mathrm{pos}}=\exp(-5\lVert p-p_d\rVert^2),
-\qquad
-r_{\mathrm{yaw}}=\exp(-2\psi^2),
 $$
 
 $$
-r_{\mathrm{smooth}}=\exp(-\lVert a_t-a_{t-1}\rVert).
+\omega_i^2 = \omega_{\mathrm{ref}}^2 + s\left(\omega_{\mathrm{xy},i}^2 - \omega_{\mathrm{ref}}^2\right)
 $$
 
-Roll and pitch are constrained by
+The roll and pitch deviations sum to zero across the motors, so scaling them does not change \\(\sum_i \omega_i^2\\). Total thrust therefore stays at \\(T\\) for any \\(s\\), as long as the commanded thrust is feasible. Saturation gives up some torque while thrust is held, and roll and pitch keep the ratio the policy requested.
+
+**2. Yaw.** Yaw torque is added only if roll and pitch did not saturate the motors, and a second scaling factor keeps it within the remaining headroom. Yaw is last because it is the weakest control axis on a quadrotor and the least urgent for staying in the air.
+
+**3. Motor speeds.** Finally, non-negativity is enforced and the speeds are recovered:
 
 $$
-|\phi|\le\phi_{\max},\qquad |\theta|\le\theta_{\max},
+\omega_i = \sqrt{\max\left(0,\ \omega_i^2\right)}
 $$
 
-with \(\phi_{\max}=\theta_{\max}=45^\circ\). If either limit is exceeded,
+The result is a clear order of priority, thrust, then roll and pitch, then yaw, and the motor commands are always physically realizable.
 
-$$
-r_{\mathrm{tilt}}=-5.0,
-$$
+### Results
 
-otherwise \(r_{\mathrm{tilt}}=0\). A terminal hover bonus is granted when
+The controller was tested on two trajectories it had not been trained to follow directly:
 
-$$
-\lVert p-p_d\rVert<0.07,\qquad \lVert\omega\rVert<0.1,
-$$
+- **Circle, 0.5 m radius:** the vehicle starts at the origin with no take-off segment and flies straight to the first waypoint. It settles with only slight oscillation and continues tracking.
+- **Helix:** the radius grows at a fixed angular velocity, so linear speed keeps rising. The controller holds its altitude through this phase.
 
-giving
+<figure class="sl-figure">
+  <img src="/images/DL_UAV/results.png" alt="3D plots of the actual and target trajectories for the circular test on the left and the helical test on the right, with the actual path closely following the target">
+  <figcaption>Trajectory validation for the circle (left) and helix (right). The solid blue line is the actual trajectory, and the dashed red line is the target.</figcaption>
+</figure>
 
-$$
-r_{\mathrm{bonus}}=50.
-$$
+Overall, it achieves centimeter-level tracking at 50 Hz with smooth control outputs.
 
-The total reward is
+<figure class="sl-figure">
+  <img src="/images/DL_UAV/benchmark.png" alt="Trajectory plots for the proposed controller, a closed-loop PID tracker, and a published PD plus TRPO result">
+  <figcaption>Qualitative comparison with closed-loop PID and a published PD + TRPO result (Hwangbo et al., 2017). The setups and trajectories are not identical.</figcaption>
+</figure>
 
-$$
-R=
-5r_{\mathrm{pos}}
-+r_{\mathrm{yaw}}
-+0.5r_{\mathrm{smooth}}
-+r_{\mathrm{tilt}}
-+r_{\mathrm{bonus}}.
-$$
 
-The simulation model is based on Crazyflie 2.1 in MuJoCo, with 8 parallel workers, 10,000 input-normalization steps, 4,000 training iterations, PPO clip ratio 0.2, discount factor \(\gamma=0.99\), GAE parameter \(\lambda=0.95\), entropy coefficient 0.01, mirror loss weight 1.0, and second-stage imitation loss weight 0.4.
 
-Evaluation includes circular trajectory tracking and helical trajectory tracking. The controller is designed to maintain smooth high-frequency control at 100 Hz while achieving centimeter-level tracking accuracy in challenging waypoint-following maneuvers.
+### Hardware Deployment Running Test Demo
+
+<figure class="sl-figure">
+  <img src="/images/DL_UAV/hardware.png" alt="A hand-held FPV quadrotor with onboard computer, and several multirotors flying outdoors">
+  <figcaption>Flight platforms used for testing.</figcaption>
+</figure>
+
+<figure class="sl-figure">
+  <video controls playsinline preload="metadata" src="/images/DL_UAV/test_hover.mp4"></video>
+  <figcaption>Outdoor formation flight test. The low-level tracking controller on the vehicles is my learning-based controller.</figcaption>
+</figure>

@@ -31,3 +31,12 @@ Key technical themes included:
 - Water-cut inversion based on the relationship between dielectric response and bandgap distribution.
 
 This talk is connected to the project "Microwave Sensing Mechanism of Water Content in Oil-Water Two-Phase Flow using Electromagnetic Metamaterials" and its manuscript on resonant water-holdup measurement using microwave photonic crystals.
+
+### Collaboration
+
+<figure class="sl-figure sl-figure--medium">
+  <img src="/images/Invited%20talk/team_tju.png" alt="Pengyu Chen with teammates from the Tianjin University microwave-sensing project">
+  <figcaption>With teammates from the Tianjin University microwave-sensing project.</figcaption>
+</figure>
+
+This work was made possible by the sustained collaboration of my teammates on the Tianjin University microwave-sensing project. I am deeply grateful for their contributions to sensor design, simulation, experimental validation, and the many technical discussions that shaped the project. The invited talk reflects our shared effort, and I sincerely appreciate the trust, patience, and teamwork behind it.

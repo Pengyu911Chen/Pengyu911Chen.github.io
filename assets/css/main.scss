@@ -703,8 +703,9 @@ h1:before, .anchor:before {
 }
 
 .sl-detail-panel {
+    min-width: 0;
     padding: 1.5rem;
-    background: #f0f0f0;
+    background: #fff;
     border-radius: 0.75rem;
     text-align: left;
 
@@ -734,6 +735,117 @@ h1:before, .anchor:before {
 .sl-detail-panel--wide {
     @include breakpoint($large) {
         grid-column: 1 / -1;
+    }
+
+    > h3:not(:first-child) {
+        margin-top: 2.25rem;
+    }
+
+    > h4 {
+        margin: 1.75rem 0 0.5rem;
+        font-size: 1.1rem;
+    }
+
+    // Keep long display equations inside the panel on narrow screens.
+    .MJXc-display {
+        overflow-x: auto;
+        overflow-y: hidden;
+    }
+
+    table {
+        display: table;
+        width: 100%;
+        max-width: 44rem;
+        margin: 0 auto 1rem;
+        background: #fff;
+        font-size: 1rem;
+    }
+}
+
+.sl-figure {
+    display: block;
+    max-width: 62rem;
+    margin: 1.5rem auto;
+
+    img,
+    video {
+        display: block;
+        width: 100%;
+        margin: 0;
+        background: #fff;
+        border-radius: 0.5rem;
+    }
+
+    figcaption {
+        width: 100%;
+        margin-top: 0.6rem;
+        color: #555;
+        font-family: inherit;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        text-align: center;
+    }
+}
+
+.sl-figure--small {
+    max-width: 36rem;
+}
+
+.sl-figure--medium {
+    max-width: 46rem;
+}
+
+.sl-figure--narrow {
+    max-width: 26rem;
+}
+
+.sl-figure-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+
+    @include breakpoint($large) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .sl-figure {
+        width: 100%;
+        margin: 0;
+    }
+
+    // Show images with different aspect ratios in identically sized boxes.
+    &--equal img {
+        aspect-ratio: 1.7976;
+        height: auto;
+        object-fit: contain;
+    }
+
+    // Equal-height pair: give each figure `style="flex: <width/height> 1 0"`,
+    // so widths are proportional to aspect ratios and both images end up
+    // exactly the same height. Stacks on narrow screens like the default row.
+    &--match {
+        @include breakpoint($large) {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .sl-figure {
+            min-width: 0;
+        }
+    }
+
+    // Keep the benchmark framework and rollout visually balanced side by side.
+    &--benchmark {
+        align-items: start;
+
+        img,
+        video {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            object-fit: contain;
+            background: #f5f5f5;
+        }
     }
 }
 
