@@ -1,7 +1,7 @@
 ---
 layout: project
 permalink: /projects/acmpc-bernstein/
-title: "Actor-Critic MPC with Bernstein-Polynomial Cost Maps"
+title: "Bernstein-Parameterized Cost Maps for Long Horizon Actor–Critic Model Predictive Control"
 project_meta: "Johns Hopkins 2026"
 image: "/images/ACMPC_SPLINE/pipeline.png"
 image_max_width: "60rem"

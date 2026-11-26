@@ -41,9 +41,9 @@ The robot explores by repeatedly growing polytopes through the faces of its map.
   <figcaption>The full pipeline, from RGB-D frames to the spatio-semantic map.</figcaption>
 </figure>
 
-### 让我们改变represent world的方式，抛弃voxel world: Region-Aware Polytope Generation Algorithm
+### Beyond Voxel Maps: Region-Aware Polytope Generation
 
-我们需要生成一个尽可能大的convex polytope来表示整个free space，并且让每一个face都具有对应的空间意义。因此对整个点云世界进行采样分析，切平面拟合，整合压缩组装成一个convex shape的polytope是核心思想。
+The goal is to construct a convex polytope that captures as much free space as possible while giving each face a meaningful spatial interpretation. The core idea is to sample and analyze the point cloud, fit tangent planes, and combine them into a compact convex polytope representation.
 
 Each polytope is built from one RGB-D frame in two steps. A sphere-flip transform first finds the free space the frame actually reveals around a seed point, without ray casting. A convex subset of it is then chosen to fit the kind of space. Room-scale polytopes are bounded by planes tangent to an ellipsoid fitted to the visible free space, so one chair cannot cut a whole sector out of a room. Passage polytopes, in corridors and doorways, get one face per coherent surface (a wall, the floor, a cabinet side), so every face is meaningful as a frontier and as a label carrier. Every polytope is certified: no measured point lies inside it, it stays within what the frame observed, and it fits the vehicle.
 
@@ -53,7 +53,7 @@ $$
 f(\mathbf{x}_i) = \mathbf{x}_i\, \frac{2R - \lVert \mathbf{x}_i \rVert}{\lVert \mathbf{x}_i \rVert}.
 $$
 
-The map keeps directions and reverses the order of distances.简单来说我们把离我们近的point投射到远处进行采样。 A point is visible from the seed exactly when its image is a vertex of the convex hull of the flipped cloud, which yields the star-shaped free space the frame reveals.
+The map keeps directions and reverses the order of distances. Intuitively, points closer to the seed are projected farther away for sampling. A point is visible from the seed exactly when its image is a vertex of the convex hull of the flipped cloud, which yields the star-shaped free space the frame reveals.
 
 **Room-scale polytopes from ellipsoid-tangent planes.** The free radius $$\rho_i$$ is measured along $$N = 500$$ directions $$\mathbf{u}_i$$, and its second-moment matrix defines a free-space metric $$M$$ that is elongated where the room is long:
 
@@ -92,7 +92,7 @@ Polytopes are generated independently and overlap as the map grows, so a face th
 
 <figure class="sl-figure">
   <img src="/images/Spato-Semantic%20Exploration/alpha-shape_function1.png" alt="A 14-node map before and after the alpha-shape test: 93 faces retained, then 52 boundary faces kept and 41 interior or redundant faces rejected">
-  <figcaption>On a 14-node map, 41 of 93 faces are rejected as buried or redundant; 52 remain frontiers.红色是rejected interior faces. 蓝色是保留下来的frontier.</figcaption>
+  <figcaption>On a 14-node map, 41 of 93 faces are rejected as buried or redundant; 52 remain frontiers. Red indicates rejected interior faces, while blue indicates retained frontier faces.</figcaption>
 </figure>
 
 ### Directional Depth-First Exploration

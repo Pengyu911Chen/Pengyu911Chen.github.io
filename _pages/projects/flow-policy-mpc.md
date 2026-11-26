@@ -1,20 +1,24 @@
 ---
 layout: project
 permalink: /projects/flow-policy-mpc/
-title: "Learning Agile Flight with Actor-Critic MPC and Flow Policy"
+title: "Learning Agile Flight with Actor-Critic MPC and Flow Policy Optimization"
 project_meta: "Johns Hopkins 2026"
 image: "/images/ACMPC_UAV/Task.png"
 summary: "Johns Hopkins University, working with Prof.Joesph Moore"
 ---
 
-This project trains a flow-based generative policy for agile quadrotor flight using Flow Policy Optimization (FPO). The policy does not output motor commands. It outputs the cost map of a differentiable MPC solver. Many different cost maps can lead to the same optimal action, so the distribution the policy must represent can be highly multimodal, while a standard Gaussian actor is built around a single mode. I replaced the Gaussian single mode actor network with a flow policy and tested whether this more expressive multi-modal representation could complete a harder maneuver.
+This project trains a flow-based generative policy for agile quadrotor flight using Flow Policy Optimization (FPO). The policy does not output motor commands. It outputs the cost map of a differentiable MPC solver. Many different cost maps can lead to the same optimal action, so the distribution the policy must represent can be highly multimodal, while a standard Gaussian actor is built around a single mode. 
 
 ### The Task Design
 
-The benchmark, shown in the figure above, is a Split-S-style dive inspired by dive-bombing. The quadrotor rolls inverted during forward flight, dives almost vertically, rolls back and pulls up, then continues forward. Each of the four stages has its own reward, and trigger points control the transitions. Translation and rotation are strongly coupled throughout, and the roll-flip and dive-flip were not part of the Split-S task in the original AC-MPC work. This work focuses on those two demanding transitions. I explicitly design a guidance trajectory that encourages the policy to fit both maneuvers smoothly, with the aim of bringing the FPV quadrotor's motion closer to the fluidity and precision of a skilled human racing pilot.
+The training task, shown in the figure above, is a Split-S-style dive inspired by dive-bombing. The quadrotor rolls inverted during forward flight, dives almost vertically, rolls back and pulls up, then continues forward. Each of the four stages has its own reward, and trigger points control the transitions. 
+
+Translation and rotation are strongly coupled throughout, and the roll-flip and dive-flip were not part of the Split-S task in the original AC-MPC work. This work focuses on those two demanding transitions. I explicitly design a guidance trajectory that encourages the policy to fit both maneuvers smoothly, with the aim of bringing the FPV quadrotor's motion closer to the fluidity and precision of a skilled human racing pilot.
 
 
-#### Reference Trajectory Design
+### Roll-Flip and Dive-Flip Reference Trajectory Design
+
+The central challenge is to teach the FPV quadrotor to execute rolls during both level flight and a dive. In our experiments, learning these maneuvers from scratch using task rewards alone proved extremely difficult. Carefully designed roll-attitude reference trajectories therefore guide the policy toward learning both maneuvers.
 
 The attitude reference is specified in closed form and is parameterized by normalized phase time $$s \in [0, 1]$$. Each rotation follows the sigmoid blending function
 
@@ -22,7 +26,7 @@ $$
 \beta_\kappa(s) = \frac{1}{2}\left(1 + \tanh\big(\kappa(2s - 1)\big)\right),
 $$
 
-which concentrates the angular rate at the middle of the phase and keeps it small at both ends. In Stage 2, with $$s_f = \mathrm{clip}\big((t - t_2)/T_f, 0, 1\big)$$, $$T_f = 0.8$$ s, and $$\kappa_f = 3.7$$, the reference is a pure roll about the body x-axis from level flight to the inverted attitude:
+In Stage 1, with $$s_f = \mathrm{clip}\big((t - t_1)/T_f, 0, 1\big)$$, $$T_f = 0.8$$ s, and $$\kappa_f = 3.7$$, the reference is a pure roll about the body x-axis from level flight to the inverted attitude:
 
 $$
 \phi_{\mathrm{ref}}(s_f) = -\pi\,\beta_{\kappa_f}(s_f), \qquad
@@ -47,62 +51,9 @@ $$
 \begin{bmatrix} -\cos(\gamma_{\mathrm{ref}}/2) \\ \sin(\gamma_{\mathrm{ref}}/2) \end{bmatrix},
 $$
 
-where $$\kappa_d = 2$$ and the phase variables $$s_d$$ and $$s_p$$ each span 0.8 s from the start of their phase. To resolve the quaternion double cover, the measured quaternion is negated whenever $$q_x > 0$$ before it is compared with this reference. Because $$\mathbf{q}$$ has unit norm, tracking $$q_x$$ and $$q_z$$ alone also drives $$q_w$$ and $$q_y$$ toward zero. On this family, $$\mathbf{e}_x^b = [\cos\gamma, 0, -\sin\gamma]^\top$$ and $$\mathbf{e}_z^b = [-\sin\gamma, 0, -\cos\gamma]^\top$$. The nose therefore points vertically downward at $$\gamma = \pi/2$$. At $$\gamma = 3\pi/4$$, the heading is reversed with the nose $$45^\circ$$ below the horizon, and the thrust axis is inclined $$45^\circ$$ above it to arrest the descent. The threshold $$-e_{x,1}^b \ge 0.70$$ in the success condition corresponds to this terminal attitude.
+where $$\kappa_d = 2$$ and the phase variables $$s_d$$ and $$s_p$$ each span 0.8 s from the start of their phase. The reference trajectory is applied only in Stages 1 and 2 and serves solely as quaternion-based attitude guidance.
 
-The reference enters training only through the reward and is imposed on neither the actor nor the MPC layer. It is therefore a shaping signal and need not be dynamically feasible. For example, the peak rate $$\pi\kappa_f/T_f \approx 14.5$$ rad/s exceeds the 10 rad/s roll-rate limit, whereas the executed command is always clipped to the actuation bounds.
 
-#### Reward Function
-
-The reward at step $$t$$ combines a stage-specific term with sparse event terms:
-
-$$
-r_t = r_t^{(\sigma_t)} + b_{\mathrm{stage}} + b_{\mathrm{term}},
-$$
-
-where $$\sigma_t$$ is the active stage. The stage bonus $$b_{\mathrm{stage}}$$ equals $$+3$$ on entering Stage 2 and $$+4$$ on entering Stage 3. The terminal term $$b_{\mathrm{term}}$$ equals $$+25$$ on success, $$-20$$ on failure, and $$-5$$ on timeout. In the following, $$[\cdot]_+ = \max(\cdot, 0)$$, and $$\mathcal{R}(\lambda_1, \lambda_2) = -\lambda_1\lVert\mathbf{a}_t\rVert^2 - \lambda_2\lVert\mathbf{a}_t - \mathbf{a}_{t-1}\rVert^2$$ regularizes the normalized action $$\mathbf{a}_t \in [-1, 1]^4$$ in magnitude and smoothness.
-
-The approach reward promotes forward progress toward the trigger point while confining the altitude to a narrow band, with $$d_t$$ the distance to the trigger point, $$\chi$$ the heading angle, and $$v_{b,x} = \mathbf{v}^\top\mathbf{e}_x^b$$:
-
-$$
-\begin{equation}\begin{aligned}
-r^{(1)} ={}& 0.70\,v_{b,x} + 1.50\,(d_{t-1} - d_t) - 0.20\,d_t - 0.10\,\chi^2 \\
-& - [z - 8.2]_+^2 - [7.75 - z]_+^2 - 0.35\,[v_z - 0.60]_+^2 + \mathcal{R}(0.02, 0.05).
-\end{aligned}\end{equation}
-$$
-
-The flip reward couples quadratic penalties, which remain informative far from the reference, with a bounded exponential term that rewards accurate tracking near it. Two monotonic progress terms provide an additional gradient toward the inverted attitude. With the geodesic attitude error $$e_q = 2\arccos(\mathbf{q}^\top\mathbf{q}_{\mathrm{ref}})$$, pitch angle $$\theta$$, and yaw angle $$\psi$$:
-
-$$
-\begin{equation}\begin{aligned}
-r^{(2)} ={}& -5\,e_q^2 - 1.5\,(q_x - q_{x,\mathrm{ref}})^2 + 3\exp(-2e_q^2) + 2\,[-q_x]_+ \\
-& + 3\,\mathrm{clip}\left(\frac{-e_{z,3}^b - 0.2}{0.8}, 0, 1\right) - 0.04\,(\omega_x - \omega_{x,\mathrm{ref}})^2 \\
-& - 0.25\,\theta^2 - 0.15\,\psi^2 - 0.5\,[3.5 - z]_+^2 + \mathcal{R}(0.01, 0.03).
-\end{aligned}\end{equation}
-$$
-
-All phases of Stage 3 share a common term that suppresses out-of-plane rotation, excessive descent rate, and proximity to the ground:
-
-$$
-r_c = -0.5\,(\omega_x^2 + \omega_z^2) - 0.2\,[-v_z - 7.5]_+^2 - [1 - z]_+^2 + \mathcal{R}(0.01, 0.03).
-$$
-
-Let $$e_x = q_x - q_{x,\mathrm{ref}}$$ and $$e_z = q_z - q_{z,\mathrm{ref}}$$. Attitude progress is measured by $$\rho_d = \mathrm{clip}\big(q_z/(\sqrt{2}/2), 0, 1\big)$$ during the dive and by $$\rho_p = \mathrm{clip}\big((q_z - \sqrt{2}/2)/(\sin\tfrac{3\pi}{8} - \sqrt{2}/2), 0, 1\big)$$ during the pull-up. Phases 3a and 3b reward attitude tracking and grant a bonus when the vehicle reaches the pull-up altitude at the correct attitude:
-
-$$
-\begin{equation}\begin{aligned}
-r^{(3a,3b)} ={}& -2\,e_x^2 - 5\,e_z^2 + 1.5\,\rho_{d,t} + 2\,[\rho_{d,t} - \rho_{d,t-1}]_+ + 3\exp\big(-8(e_x^2 + e_z^2)\big) \\
-& + 7\cdot\mathbb{1}\left\{z \le 5,\ \big(q_x + \tfrac{\sqrt{2}}{2}\big)^2 + \big(q_z - \tfrac{\sqrt{2}}{2}\big)^2 \le 0.10\right\} + r_c.
-\end{aligned}\end{equation}
-$$
-
-Phase 3c retains the same structure and adds a position term toward the recovery target $$\mathbf{p}^\star = [0, 0, 2.5]^\top$$ m:
-
-$$
-\begin{equation}\begin{aligned}
-r^{(3c)} ={}& -1.5\,e_x^2 - 5\,e_z^2 + 1.5\,\rho_{p,t} + 2\,[\rho_{p,t} - \rho_{p,t-1}]_+ + 3\exp\big(-8(e_x^2 + e_z^2)\big) \\
-& - 1.5\,\lVert\mathbf{p} - \mathbf{p}^\star\rVert^2 + r_c.
-\end{aligned}\end{equation}
-$$
 
 ### Flow Policy Optimization
 
@@ -159,7 +110,7 @@ The key training parameters are listed below.
 | Rollout steps per environment | 64 |
 | Parallel environments | 16 |
 | Total timesteps | \\(2 \times 10^{7}\\) |
-| MPC horizon \\(T\\) | 15 |
+| MPC horizon \\(T\\) | 5 |
 | Maximum episode steps | 240 |
 
 ### Simulation Setup
@@ -180,7 +131,7 @@ The policy completes the entire maneuver in simulation. Starting at 8 m altitude
   <figcaption>Generated trajectory (left) and attitude over time (right).</figcaption>
 </figure>
 
-Completing the harder maneuver came at a cost in speed and inference time, compared here with the reported AC-MPC results (Romero et al., 2023). The two tasks are different, so this is a reference point and not a direct benchmark.
+Completing the harder maneuver came at a cost in speed and inference time, compared here with the reported AC-MPC results (Romero et al., 2023). The two tasks are different, so this is a reference point and not a direct benchmark. Although our speed metrics are lower than those reported in the original AC-MPC paper, the policy learns the two mandatory rolls in our modified Split-S task. In our experiments, the original AC-MPC approach did not learn both challenging roll maneuvers, whereas the adapted FPO approach achieved a degree of success in executing the two rolls and recovering its attitude.
 
 | Method | Horizontal speed | Vertical speed | Training time | Inference time |
 |---|---|---|---|---|
