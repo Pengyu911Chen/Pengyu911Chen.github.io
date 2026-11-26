@@ -40,6 +40,11 @@
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
 
+// Use a comfortable reading size throughout the homepage and project pages.
+html {
+    font-size: 18px;
+}
+
 .paper-box {
     display: flex;
     justify-content: flex-start;
