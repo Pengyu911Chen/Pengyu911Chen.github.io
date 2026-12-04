@@ -50,11 +50,11 @@ redirect_from:
           </div>
 
           <p>
-            Hi, Im Pengyu Chen (陈鹏宇). I am currently an M.S. student in Electrical and Computer Engineering at Johns Hopkins University, where I am affiliated with the Autonomous Control and Exploration Lab at the Laboratory for Computational Sensing and Robotics (LCSR) under the mentorship of Prof.Abhishek Cauligi and Prof.Tinoosh Mohsenin.
+            Hi, I'm Pengyu Chen (陈鹏宇). I am currently an M.S.E. student in Electrical and Computer Engineering at Johns Hopkins University, where I am affiliated with the Autonomous Control and Exploration Lab at the Laboratory for Computational Sensing and Robotics (LCSR) under the mentorship of Prof. Abhishek Cauligi.
           </p>
 
           <p>
-            My research focuses on <strong>autonomous aerial robotics</strong>, with an emphasis on <strong>learning-based control</strong>, <strong>real-time decision</strong> and <strong>spatial reasoning</strong>. I am particularly interested in bridging foundation models with classical robotics algorithms or learning-based control method to enable long-horizon autonomous navigation and real-time decision-making in previously unknown environments.
+            My research focuses on <strong>autonomous aerial robotics</strong>, with an emphasis on <strong>learning-based control</strong>, <strong>real-time decision-making</strong>, and <strong>spatial reasoning</strong>.
           </p>
 
           <p>
@@ -67,7 +67,7 @@ redirect_from:
         <div class="sl-detail-card">
           <h3>Education</h3>
           <ul>
-            <li><span>2025 06</span> Johns Hopkins University, M.S. in Electrical and Computer Engineering (ECE), Baltimore, MD, USA.</li>
+            <li><span>2025 06</span> Johns Hopkins University, M.S.E. in Electrical and Computer Engineering (ECE), Baltimore, MD, USA.</li>
             <li><span>2021 09</span> Tianjin University, B.Eng. in Electrical Engineering and Automation, Tianjin, China.</li>
           </ul>
         </div>
@@ -84,16 +84,12 @@ redirect_from:
       </div>
 
       <div class="sl-overview">
-        <p class="sl-note">
-          Focus on Physical AI for Autonomous UAVs: Spatial Reasoning, Real-time Decision and Learning-based Control.
-        </p>
-
         <div class="sl-interests">
           <h3>Research Interests:</h3>
           <div class="sl-tags">
             <span>Autonomous UAVs</span>
             <span>Spatial Reasoning</span>
-            <span>Real-time Decision</span>
+            <span>Real-time Decision-Making</span>
             <span>Learning-based Control</span>
             <span>Physical AI</span>
           </div>
@@ -102,49 +98,54 @@ redirect_from:
     </section>
 
     <section id="research" class="sl-section">
-      <h3 class="sl-section__title">Active Research Areas</h3>
+      <h3 class="sl-section__title">Selected Research Projects</h3>
 
       <div class="sl-project">
         <div class="sl-project__image">
-          <img src="/images/Spato-Semantic%20Exploration/frontpage.png" alt="Unified Spatio-Semantic Scene Graph for Autonomous Exploration">
+          <img src="/images/Spato-Semantic%20Exploration/frontpage.png" alt="Unified Spatio-Semantic Scene Graph of Convex Polytopes for Autonomous UAV Exploration">
         </div>
         <div class="sl-project__content">
           <h4><a href="/projects/3d-spatial-reasoning/" target="_self">Unified Spatio-Semantic Scene Graph for Autonomous Exploration</a></h4>
-          <p class="sl-muted">JHU ACE LAB 2026 · M.S. Thesis</p>
-          <p>A drone explores unknown buildings while building one graph of convex free-space polytopes whose faces carry frontiers, semantic labels, and connectivity, so exploration, semantic mapping, motion planning, and spatial memory share a single map.</p>
+          <p class="sl-muted">JHU ACE LAB 2026 · M.S.E. Thesis</p>
+          <p class="sl-muted">Manuscript in preparation for IROS 2027</p>
+          <p>Could we encode what a robot needs to know about the world on its boundaries? Inspired by the idea of encoding information about black holes on a lower-dimensional boundary, I explore a boundary-centered representation of free space.</p>
+          <p>I developed a unified robotic autonomy framework that integrates geometric perception, collaborative edge–cloud foundation-model reasoning, spatio-semantic mapping, autonomous exploration, and motion planning in unknown indoor environments.</p>
         </div>
       </div>
 
       <div class="sl-project">
         <div class="sl-project__image">
-          <img src="/images/ACMPC_UAV/framework.png" alt="Learning Agile Flight with AC-MPC and Flow Policies">
+          <img src="/images/ACMPC_UAV/framework.png" alt="Learning Agile Flight with AC-MPC and Flow Policy Optimization">
         </div>
         <div class="sl-project__content">
           <h4><a href="/projects/flow-policy-mpc/" target="_self">Learning Agile Flight with AC-MPC and Flow Policies</a></h4>
-          <p class="sl-muted">JHU 2026</p>
-          <p>A flow-based generative policy produces cost maps for a differentiable MPC solver, completing a full roll-flip and dive-flip maneuver with an FPV quadrotor in MuJoCo simulation.</p>
+          <p class="sl-muted">JHU AIRO LAB 2026</p>
+          <p>Inspired by Gibbs distributions and their probabilistic view of complex systems, I explore whether a policy can represent several distinct preferences for a given state as a multimodal distribution. Let's make the cost-map distribution more diverse!</p>
+          <p>A flow-based generative policy produces multimodal cost maps for a differentiable MPC solver, completing full roll-flip and dive-flip maneuvers with an FPV quadrotor in MuJoCo simulation.</p>
         </div>
       </div>
 
       <div class="sl-project">
         <div class="sl-project__image">
-          <img src="/images/ACMPC_SPLINE/pipeline.png" alt="Actor-Critic MPC with Bernstein-Polynomial Cost Maps">
+          <img src="/images/ACMPC_SPLINE/pipeline.png" alt="Bernstein-Parameterized Cost Maps for Long Horizon Actor–Critic Model Predictive Control">
         </div>
         <div class="sl-project__content">
           <h4><a href="/projects/acmpc-bernstein/" target="_self">Actor-Critic MPC with Bernstein-Polynomial Cost Maps</a></h4>
           <p class="sl-muted">JHU ACE LAB 2026</p>
-          <p>The AC-MPC actor predicts smooth Bernstein-polynomial cost curves and a learned reference over the MPC horizon instead of per-stage costs. This cuts the action dimension from 840 to 85 and learns an obstacle fly-through task with about 12× fewer samples at the same horizon.</p>
+          <p>Does a longer MPC horizon have to mean a much larger action space? What if we could describe how costs evolve through space and time with a compact, smooth curve? Geometric representations offer inspiration for this approach.</p>
+          <p>I developed a Bernstein-polynomial parameterization of horizon-varying MPC cost maps, jointly learning smooth tracking weights and position references.</p>
         </div>
       </div>
 
       <div class="sl-project">
         <div class="sl-project__image">
-          <img src="/images/ppo_drone.jpg" alt="Deep Reinforcement Learning for Micro-UAV low-level Controller">
+          <img src="/images/ppo_drone.jpg" alt="The Control Strategy of QUAV Based on Deep Reinforcement Learning">
         </div>
         <div class="sl-project__content">
           <h4><a href="/projects/deep-rl-micro-uav/" target="_self">Deep Reinforcement Learning for Micro-UAV low-level Controller</a></h4>
-          <p class="sl-muted">2025 Preprint</p>
-          <p>Two-stage PPO-based low-level quadrotor controller using a Gaussian actor, quaternion state input, mirror-symmetric learning, imitation guidance, and MuJoCo Crazyflie simulation.</p>
+          <p class="sl-muted">Tianjin University 2025 Senior Design</p>
+          <p>I developed a two-stage self-imitation learning framework: a policy for tracking large lateral waypoint transitions learns by imitating a hover policy trained in the first stage.</p>
+          <p>I also proposed a dynamic motor mixer that prioritizes thrust over attitude stabilization and tracking accuracy when motors saturate during training. More consistent thrust delivery improves early-stage sample efficiency and accelerates training.</p>
           <a class="sl-action-link" href="https://github.com/Pengyu911Chen/The-Control-Strategy-of-QUAV-Based-on-Deep-Reinforcement-Learning" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-github" aria-hidden="true"></i>
             GitHub
@@ -177,7 +178,7 @@ redirect_from:
     </section>
 
     <section id="research-infrastructure" class="sl-section">
-      <h3 class="sl-section__title">Research Infrastructure</h3>
+      <h3 class="sl-section__title">Research Infrastructure Development</h3>
 
       <div class="sl-project">
         <a class="sl-project__image" href="/projects/robodrome-flight-test-stack/">
@@ -201,7 +202,7 @@ redirect_from:
         <div class="sl-project__content">
           <h4><a href="/talks/microwave-sensor-multiphase-flow/" target="_self">Microwave sensor for multiphase flow</a></h4>
           <p class="sl-muted">Sichuan University 2024</p>
-          <p>Invited talk on microwave photonic-crystal sensing for multiphase-flow measurement, covering sensor structure, electromagnetic response, and water-cut inversion.</p>
+          <p>Invited guest lecture on microwave photonic-crystal sensing for multiphase-flow measurement, covering sensing antenna design, resonant cavities with photonic-crystal inserts, measurement software development, and reinforcement-learning-based optimization of periodic photonic-crystal structures using COMSOL.</p>
         </div>
       </div>
     </section>

@@ -796,6 +796,24 @@ h1:before, .anchor:before {
     }
 }
 
+// Crop the displayed raster without resampling scientific plots or their labels.
+.sl-figure__crop {
+    position: relative;
+    width: 100%;
+    aspect-ratio: var(--crop-ratio);
+    overflow: hidden;
+    border-radius: 0.5rem;
+
+    img {
+        position: absolute;
+        top: var(--crop-top);
+        left: 0;
+        width: 100%;
+        height: auto;
+        border-radius: 0;
+    }
+}
+
 .sl-figure--wide {
     max-width: 80rem;
 

@@ -1,8 +1,8 @@
 ---
 layout: project
 permalink: /projects/3d-spatial-reasoning/
-title: "Unified Spatio-Semantic Scene Graph for Autonomous Exploration"
-project_meta: "Johns Hopkins 2026 · M.S.E Thesis"
+title: "Unified Spatio-Semantic Scene Graph of Convex Polytopes for Autonomous UAV Exploration"
+project_meta: "Johns Hopkins 2026 · M.S.E. Thesis"
 image: "/images/Spato-Semantic%20Exploration/frontpage.png"
 image_max_width: "60rem"
 summary: "Autonomous Control & Exploration Lab at Johns Hopkins University "
@@ -164,16 +164,25 @@ $$
 
 ### Simulated Results and Running Demo
 
-I evaluate the system in photorealistic furnished apartments in NVIDIA Isaac Sim, with a PX4 quadrotor and a forward-facing D455 camera. In a five-room, 93.5 m² apartment, the robot explored autonomously and built a connected graph of 22 polytopes and 212 faces that reaches all five rooms, with doorway crossings recorded as transition edges. It covered 43.7% of the floor area and reached 96% of its final coverage within 14 minutes.
+I evaluate the system in photorealistic furnished apartments in NVIDIA Isaac Sim, with a PX4 quadrotor and a forward-facing D455 camera. In a five-room, 93.5 m² apartment, the robot explored autonomously and built a connected graph of 22 polytopes and 212 faces that reaches all five rooms, with doorway crossings recorded as transition edges.
 
 <figure class="sl-figure">
-  <img src="/images/Spato-Semantic%20Exploration/0042_semantic_frontier_map_3d.png" alt="Three-dimensional semantic frontier map with labeled polytope faces and semantic, expansion, and unobserved face categories">
-  <figcaption>Three-dimensional semantic frontier map: labeled boundary faces connect semantic observations to the geometry of free space.</figcaption>
+  <img src="/images/Spato-Semantic%20Exploration/3D%20structure.png" alt="Three-dimensional structure of the explored free space, showing connected convex polytopes, paths, and point-cloud observations">
+  <figcaption>Three-dimensional structure of the explored environment, represented by connected convex free-space polytopes.</figcaption>
 </figure>
 
 <figure class="sl-figure">
-  <img src="/images/Spato-Semantic%20Exploration/0042_semantic_map_reference_style_no_title.png" alt="Top-down semantic map showing polytope boundaries, face identifiers, and labels such as wall, window, cabinet, and door">
-  <figcaption>Top-down view of the map, with face identifiers and semantic labels attached to polytope boundaries.</figcaption>
+  <div class="sl-figure__crop" style="--crop-ratio: 6000 / 3300; --crop-top: -9.090909%;">
+    <img src="/images/Spato-Semantic%20Exploration/0042_semantic_frontier_map_3d.png" alt="Three-dimensional semantic frontier map with labeled polytope faces and semantic, expansion, and unobserved face categories">
+  </div>
+  <figcaption>Three-dimensional semantic frontier map: labeled boundary faces connect semantic observations to the geometry of free space.</figcaption>
+</figure>
+
+<figure class="sl-figure sl-figure--medium">
+  <div class="sl-figure__crop" style="--crop-ratio: 3000 / 1980; --crop-top: -51.515152%;">
+    <img src="/images/Spato-Semantic%20Exploration/0042_semantic_map_reference_style_no_title.png" alt="Top-down semantic map showing polytope boundaries, face identifiers, and labels such as wall, window, cabinet, and door; north is the positive Y direction">
+  </div>
+  <figcaption>Top-down view of the map, with face identifiers and semantic labels attached to polytope boundaries. North is the positive Y direction.</figcaption>
 </figure>
 
 <figure class="sl-figure">
@@ -181,7 +190,5 @@ I evaluate the system in photorealistic furnished apartments in NVIDIA Isaac Sim
     <source src="/images/Spato-Semantic%20Exploration/running-demo.mp4" type="video/mp4">
     <a href="/images/Spato-Semantic%20Exploration/running-demo.mp4">Watch the running demo</a>.
   </video>
-  <figcaption>Running demo of autonomous exploration and spatio-semantic mapping in simulation.</figcaption>
+  <figcaption>Running demo of autonomous exploration and spatio-semantic mapping in Isaac Sim.</figcaption>
 </figure>
-
-A failure analysis points to what limits coverage today: retry states that can re-offer a face without consuming a budget, action values measured on different scales, the size limit of polytopes certified from a single frame, and the few centimeters of margin in narrow doors. A comparison with the FALCON explorer, experiments across seven apartment layouts, and a quantitative study of face-level semantic accuracy are in progress, and flight tests on a real quadrotor with an onboard GPU are being prepared.

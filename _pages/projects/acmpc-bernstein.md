@@ -88,7 +88,6 @@ $$
 
 The reference is not tied to the goal. It is a cost attractor, not a commanded state, and PPO must learn where to place it from the task reward alone. At initialization it is a straight line from start to goal, which runs straight through the obstacle, so the detour has to be learned. After training, the actor bends this moving reference point to the side and uses the rising weights to decide how hard to pull toward it at each point of the horizon: weakly at first, firmly at the end. The weights and the reference work as a pair, one saying *where* the vehicle should be at each stage and the other saying *how much that matters*.
 
-The bottom row of the second figure above shows the difference. The Bernstein references form smooth arcs that curve around the obstacle into the goal. The per-stage actor has no explicit reference; the targets implied by its cost, $$-p/Q$$ for each stage, scatter from stage to stage and do not trace a usable path.
 
 
 
@@ -112,16 +111,18 @@ All actors use the same environment, reward, PPO settings, and differentiable MP
 | Per-stage cost map (original AC-MPC) | 0.25 s (\\(T = 5\\)) | 140 | 0.37 M steps | ≈ 0.8 s | No |
 | **Bernstein cost map (this work)** | 1.5 s (\\(T = 30\\)) | **85** | **0.29 M steps** | ≈ 1.9 s | Yes |
 
-All three actors eventually solve the task, so the difference is in sample efficiency. At the same 1.5 s horizon, the per-stage actor needs about 12× more samples than the Bernstein actor. Shortening its horizon to 0.25 s lets the per-stage actor learn quickly again, which points to the horizon-dependent action dimension as the bottleneck. The Bernstein actor keeps the long horizon at a short-horizon sample cost. On this simple task, the short-horizon baseline still flies the course faster; whether the long horizon pays off on harder tasks, such as tighter gaps or moving obstacles, is the next question I plan to test.
+
 
 <figure class="sl-figure">
-  <img src="/images/ACMPC_SPLINE/eval_traj.png" alt="Top-down view of five deterministic evaluation rollouts that curve around the 1 m obstacle into the goal ball, with speed and altitude over time">
+  <div class="sl-figure__crop" style="--crop-ratio: 1605 / 843; --crop-top: -6.524318%;">
+    <img src="/images/ACMPC_SPLINE/eval_traj.png" alt="Top-down view of five deterministic evaluation rollouts that curve around the 1 m obstacle into the goal ball, with speed and altitude over time">
+  </div>
   <figcaption>Bernstein actor, deterministic evaluation from five start positions: 5/5 successes, minimum obstacle clearance 0.77 m, altitude held within 0.2 m of 5 m.</figcaption>
 </figure>
 
 ### MuJoCo Validation: Bernstein Spline Policy
 
-The learned Bernstein policy is transferred to a high-fidelity MuJoCo FPV model with the same 0.752 kg mass, inertia, gravity, rotor layout, and 8.5 N per-motor thrust limit used by the training dynamics. The policy runs at 50 Hz while MuJoCo integrates the rigid-body dynamics at 250 Hz. In the matched deterministic rollout below, the Spline policy reaches the goal ball in 1.70 s without collision and keeps 0.785 m of minimum horizontal clearance from the obstacle surface.
+The learned Bernstein policy is transferred to a high-fidelity MuJoCo FPV model with the same 0.752 kg mass, inertia, gravity, rotor layout, and 8.5 N per-motor thrust limit used by the training dynamics. The policy runs at 50 Hz while MuJoCo integrates the rigid-body dynamics at 250 Hz.
 
 <figure class="sl-figure">
   <video controls autoplay loop muted playsinline preload="metadata" src="/images/ACMPC_SPLINE/spline_mujoco.mp4"></video>
@@ -182,4 +183,3 @@ In this matched rollout, the Bernstein representation is not only much lower-dim
 | Learning rate | \\(1 \times 10^{-4}\\) |
 | \\(\gamma\\) / GAE \\(\lambda\\) | 0.995 / 0.95 |
 | PPO clip / target KL | 0.2 / 0.02 |
-

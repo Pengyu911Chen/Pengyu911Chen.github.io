@@ -1,7 +1,7 @@
 ---
 layout: project
 permalink: /projects/deep-rl-micro-uav/
-title: "Deep Reinforcement Learning for UAV low-level Controller"
+title: "The Control Strategy of QUAV Based on Deep Reinforcement Learning"
 project_meta: "2026 Preprint Workshop"
 image: "/images/DL_UAV/Front_page.png"
 github_url: "https://github.com/Pengyu911Chen/The-Control-Strategy-of-QUAV-Based-on-Deep-Reinforcement-Learning"
