@@ -185,7 +185,7 @@ redirect_from:
           <img src="/images/RobodromeStack/Frontpage.jpg" alt="Flight test platform at Hopkins Stieff Robodrome" loading="lazy">
         </a>
         <div class="sl-project__content">
-          <h4><a href="/projects/robodrome-flight-test-stack/">Development: <em>Flight Test Stack</em> in Hopkins Stieff Robodrome</a></h4>
+          <h4><a href="/projects/robodrome-flight-test-stack/"><em>Flight Test Stack</em> in Hopkins Stieff Robodrome</a></h4>
           <p class="sl-muted">Johns Hopkins University</p>
           <p>Robodrome reconstruction and obstacle-avoidance development, including voxel maps, ESDF-based maps, safety-margin annotation, and convex-polytope safe corridors, alongside D455 camera assembly and calibration on a DIY drone.</p>
         </div>
