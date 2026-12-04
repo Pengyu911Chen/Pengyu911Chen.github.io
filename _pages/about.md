@@ -105,7 +105,7 @@ redirect_from:
           <img src="/images/Spato-Semantic%20Exploration/frontpage.png" alt="Unified Spatio-Semantic Scene Graph of Convex Polytopes for Autonomous UAV Exploration">
         </div>
         <div class="sl-project__content">
-          <h4><a href="/projects/3d-spatial-reasoning/" target="_self">Unified Spatio-Semantic Scene Graph for Autonomous Exploration</a></h4>
+          <h4><a href="/projects/3d-spatial-reasoning/" target="_self">Unified Spatio-Semantic Scene Graph of Convex Polytopes for Autonomous UAV Exploration</a></h4>
           <p class="sl-muted">JHU ACE LAB 2026 · M.S.E. Thesis</p>
           <p class="sl-muted">Manuscript in preparation for IROS 2027</p>
           <p>Could we encode what a robot needs to know about the world on its boundaries? Inspired by the idea of encoding information about black holes on a lower-dimensional boundary, I explore a boundary-centered representation of free space.</p>
@@ -115,10 +115,10 @@ redirect_from:
 
       <div class="sl-project">
         <div class="sl-project__image">
-          <img src="/images/ACMPC_UAV/framework.png" alt="Learning Agile Flight with AC-MPC and Flow Policy Optimization">
+          <img src="/images/ACMPC_UAV/framework.png" alt="Learning Agile Flight with Actor-Critic MPC and Flow Policy Optimization">
         </div>
         <div class="sl-project__content">
-          <h4><a href="/projects/flow-policy-mpc/" target="_self">Learning Agile Flight with AC-MPC and Flow Policies</a></h4>
+          <h4><a href="/projects/flow-policy-mpc/" target="_self">Learning Agile Flight with Actor-Critic MPC and Flow Policy Optimization</a></h4>
           <p class="sl-muted">JHU AIRO LAB 2026</p>
           <p>Inspired by Gibbs distributions and their probabilistic view of complex systems, I explore whether a policy can represent several distinct preferences for a given state as a multimodal distribution. Let's make the cost-map distribution more diverse!</p>
           <p>A flow-based generative policy produces multimodal cost maps for a differentiable MPC solver, completing full roll-flip and dive-flip maneuvers with an FPV quadrotor in MuJoCo simulation.</p>
@@ -130,7 +130,7 @@ redirect_from:
           <img src="/images/ACMPC_SPLINE/pipeline.png" alt="Bernstein-Parameterized Cost Maps for Long Horizon Actor–Critic Model Predictive Control">
         </div>
         <div class="sl-project__content">
-          <h4><a href="/projects/acmpc-bernstein/" target="_self">Actor-Critic MPC with Bernstein-Polynomial Cost Maps</a></h4>
+          <h4><a href="/projects/acmpc-bernstein/" target="_self">Bernstein-Parameterized Cost Maps for Long Horizon Actor–Critic Model Predictive Control</a></h4>
           <p class="sl-muted">JHU ACE LAB 2026</p>
           <p>Does a longer MPC horizon have to mean a much larger action space? What if we could describe how costs evolve through space and time with a compact, smooth curve? Geometric representations offer inspiration for this approach.</p>
           <p>I developed a Bernstein-polynomial parameterization of horizon-varying MPC cost maps, jointly learning smooth tracking weights and position references.</p>
@@ -142,7 +142,7 @@ redirect_from:
           <img src="/images/ppo_drone.jpg" alt="The Control Strategy of QUAV Based on Deep Reinforcement Learning">
         </div>
         <div class="sl-project__content">
-          <h4><a href="/projects/deep-rl-micro-uav/" target="_self">Deep Reinforcement Learning for Micro-UAV low-level Controller</a></h4>
+          <h4><a href="/projects/deep-rl-micro-uav/" target="_self">The Control Strategy of QUAV Based on Deep Reinforcement Learning</a></h4>
           <p class="sl-muted">Tianjin University 2025 Senior Design</p>
           <p>I developed a two-stage self-imitation learning framework: a policy for tracking large lateral waypoint transitions learns by imitating a hover policy trained in the first stage.</p>
           <p>I also proposed a dynamic motor mixer that prioritizes thrust over attitude stabilization and tracking accuracy when motors saturate during training. More consistent thrust delivery improves early-stage sample efficiency and accelerates training.</p>

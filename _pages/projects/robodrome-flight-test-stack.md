@@ -1,7 +1,7 @@
 ---
 layout: project
 permalink: /projects/robodrome-flight-test-stack/
-title: "Development: Flight Test Stack in Hopkins Stieff Robodrome"
+title: "Flight Test Stack in Hopkins Stieff Robodrome"
 project_meta: "Research Infrastructure · Johns Hopkins University"
 image: "/images/RobodromeStack/image.png"
 image_max_width: "78rem"
