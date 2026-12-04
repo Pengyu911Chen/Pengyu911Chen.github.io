@@ -17,6 +17,7 @@ redirect_from:
     <div class="sl-nav__links">
       <a href="#home">Home</a>
       <a href="#research">Research</a>
+      <a href="#research-infrastructure">Research Infrastructure</a>
       <a href="#invited-talk">Invited Talk</a>
     </div>
   </nav>
@@ -173,6 +174,21 @@ redirect_from:
         </div>
       </div>
 
+    </section>
+
+    <section id="research-infrastructure" class="sl-section">
+      <h3 class="sl-section__title">Research Infrastructure</h3>
+
+      <div class="sl-project">
+        <a class="sl-project__image" href="/projects/robodrome-flight-test-stack/">
+          <img src="/images/RobodromeStack/Frontpage.jpg" alt="Flight test platform at Hopkins Stieff Robodrome" loading="lazy">
+        </a>
+        <div class="sl-project__content">
+          <h4><a href="/projects/robodrome-flight-test-stack/">Development: <em>Flight Test Stack</em> in Hopkins Stieff Robodrome</a></h4>
+          <p class="sl-muted">Johns Hopkins University</p>
+          <p>Robodrome reconstruction and obstacle-avoidance development, including voxel maps, ESDF-based maps, safety-margin annotation, and convex-polytope safe corridors, alongside D455 camera assembly and calibration on a DIY drone.</p>
+        </div>
+      </div>
     </section>
 
     <section id="invited-talk" class="sl-section">

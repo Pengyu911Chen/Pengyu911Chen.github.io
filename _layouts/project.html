@@ -19,6 +19,7 @@ layout: compress
         <div class="sl-nav__links">
           <a href="/" target="_self">Home</a>
           <a href="/#research" target="_self">Research</a>
+          <a href="/#research-infrastructure" target="_self">Research Infrastructure</a>
           <a href="/#invited-talk" target="_self">Invited Talk</a>
         </div>
       </nav>
@@ -45,7 +46,7 @@ layout: compress
 
           <div class="sl-project-detail__grid">
             <article class="sl-detail-panel sl-detail-panel--wide">
-              <h3>Overview</h3>
+              <h3>{{ page.overview_title | default: 'Overview' }}</h3>
               {{ content }}
             </article>
 

@@ -36,7 +36,7 @@ $$
 
 The robot explores by repeatedly growing polytopes through the faces of its map. A polytope generator turns each depth frame into a region-aware convex polytope and commits it to the graph. An alpha-shape based frontiers maintance algorithm keeps the set of frontier faces current, a directional depth first search policy decides which face to grow through next, and a convex trajectory optimizer flies the robot there inside the graph. In parallel, an AI-to-AI semantic layer labels the faces the robot looks at, which directly assigns semantic information on the faces.
 
-<figure class="sl-figure">
+<figure class="sl-figure sl-figure--wide">
   <img src="/images/Spato-Semantic%20Exploration/pipeline.png" alt="System pipeline: polytope generation, doorway detection, exploration, spatial memory, and the semantic-spatial reasoning pipeline that produces the spatio-semantic map">
   <figcaption>The full pipeline, from RGB-D frames to the spatio-semantic map.</figcaption>
 </figure>
@@ -167,13 +167,21 @@ $$
 I evaluate the system in photorealistic furnished apartments in NVIDIA Isaac Sim, with a PX4 quadrotor and a forward-facing D455 camera. In a five-room, 93.5 m² apartment, the robot explored autonomously and built a connected graph of 22 polytopes and 212 faces that reaches all five rooms, with doorway crossings recorded as transition edges. It covered 43.7% of the floor area and reached 96% of its final coverage within 14 minutes.
 
 <figure class="sl-figure">
-  <img src="/images/Spato-Semantic%20Exploration/test1_topological_map.png" alt="The polytope graph built autonomously in a five-room apartment, with the floor plan inset, doorway crossing boxes in orange, and the flown route">
-  <figcaption>The polytope graph built in the five-room apartment (floor plan inset). Orange: doorway crossings; magenta: flown route.</figcaption>
+  <img src="/images/Spato-Semantic%20Exploration/0042_semantic_frontier_map_3d.png" alt="Three-dimensional semantic frontier map with labeled polytope faces and semantic, expansion, and unobserved face categories">
+  <figcaption>Three-dimensional semantic frontier map: labeled boundary faces connect semantic observations to the geometry of free space.</figcaption>
 </figure>
 
 <figure class="sl-figure">
-  <img src="/images/Spato-Semantic%20Exploration/semantic_map.png" alt="Face labels written to the map, such as wall and bed, sink and cabinetry, and wall and sofa, shown next to the floor plan">
-  <figcaption>Face-level semantics: each face of the graph carries labels such as "wall, sofa" or "sink, cabinetry".</figcaption>
+  <img src="/images/Spato-Semantic%20Exploration/0042_semantic_map_reference_style_no_title.png" alt="Top-down semantic map showing polytope boundaries, face identifiers, and labels such as wall, window, cabinet, and door">
+  <figcaption>Top-down view of the map, with face identifiers and semantic labels attached to polytope boundaries.</figcaption>
+</figure>
+
+<figure class="sl-figure">
+  <video controls loop muted playsinline preload="metadata" aria-label="Autonomous spatio-semantic exploration running demo">
+    <source src="/images/Spato-Semantic%20Exploration/running-demo.mp4" type="video/mp4">
+    <a href="/images/Spato-Semantic%20Exploration/running-demo.mp4">Watch the running demo</a>.
+  </video>
+  <figcaption>Running demo of autonomous exploration and spatio-semantic mapping in simulation.</figcaption>
 </figure>
 
 A failure analysis points to what limits coverage today: retry states that can re-offer a face without consuming a budget, action values measured on different scales, the size limit of polytopes certified from a single frame, and the few centimeters of margin in narrow doors. A comparison with the FALCON explorer, experiments across seven apartment layouts, and a quantitative study of face-level semantic accuracy are in progress, and flight tests on a real quadrotor with an onboard GPU are being prepared.

@@ -57,14 +57,14 @@ At initialization, every weight is the same flat value ($$Q \approx 10$$ for eve
 The first figure below shows the convex-hull property at work: each decoded curve stays inside the shaded hull of its five control points.
 
 <figure class="sl-figure">
-  <img src="/images/ACMPC_SPLINE/convex_hull_bernstein_polynomial.png" alt="Four decoded Q-weight curves over the 1.5 s horizon, each lying inside the convex hull of its five control points">
+  <img src="/images/ACMPC_SPLINE/fig1_q_convex_hull.png" alt="Four decoded Q-weight curves over the 1.5 s horizon, each lying inside the convex hull of its five control points">
   <figcaption>Decoded Q weights stay inside the convex hull of their control points.</figcaption>
 </figure>
 
 The second figure follows the learned horizon profiles through one rollout and contrasts them with the unstructured, independently predicted stage costs of the original AC-MPC actor.
 
 <figure class="sl-figure">
-  <img src="/images/ACMPC_SPLINE/Benchmark.png" alt="Q weights over the horizon at five moments of a flight: smooth curves for the Bernstein actor and jagged per-stage values for the original AC-MPC actor, plus the position references">
+  <img src="/images/ACMPC_SPLINE/fig2_q_vs_state.png" alt="Q weights over the horizon at five moments of a flight: smooth curves for the Bernstein actor and jagged per-stage values for the original AC-MPC actor, plus the position references">
   <figcaption>Bernstein (left column) vs. per-stage AC-MPC (right column) cost maps during one flight.</figcaption>
 </figure>
 

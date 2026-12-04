@@ -796,6 +796,17 @@ h1:before, .anchor:before {
     }
 }
 
+.sl-figure--wide {
+    max-width: 80rem;
+
+    @media (min-width: 64rem) {
+        width: calc(100% + 3rem);
+        max-width: none;
+        margin-left: -1.5rem;
+        margin-right: -1.5rem;
+    }
+}
+
 .sl-figure--small {
     max-width: 36rem;
 }
