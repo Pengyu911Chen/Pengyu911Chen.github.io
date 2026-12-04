@@ -517,7 +517,7 @@ h1:before, .anchor:before {
     flex-direction: column;
     gap: 1.25rem;
     width: 100%;
-    max-width: 122.4rem;
+    max-width: 96rem;
     margin: 0 auto 2rem;
     padding: 1.25rem;
     background: #f0f0f0;
@@ -525,9 +525,10 @@ h1:before, .anchor:before {
 
     @include breakpoint($large) {
         display: grid;
-        grid-template-columns: minmax(0, 40%) minmax(0, 60%);
-        align-items: start;
-        gap: 1.5rem;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        align-items: center;
+        gap: 2rem;
+        padding: 1.5rem;
     }
 }
 
@@ -548,11 +549,15 @@ h1:before, .anchor:before {
     min-width: 0;
 
     h4 {
-        margin: 0 0 0.5rem;
+        margin: 0 0 0.85rem;
         color: #333;
-        font-size: 1.1rem;
+        font-size: 1.4rem;
         font-weight: 700;
-        line-height: 1.35;
+        line-height: 1.25;
+
+        @include breakpoint($large) {
+            font-size: clamp(1.6rem, 1.65vw, 2.1rem);
+        }
     }
 
     a {
@@ -565,8 +570,27 @@ h1:before, .anchor:before {
     }
 
     p {
-        margin: 0 0 0.75rem;
-        line-height: 1.55;
+        margin: 0 0 1rem;
+        font-size: 1.0625rem;
+        line-height: 1.6;
+
+        @include breakpoint($large) {
+            font-size: 1.125rem;
+        }
+    }
+
+    p.sl-muted {
+        margin-bottom: 0.6rem;
+        font-size: 1rem;
+        line-height: 1.45;
+    }
+
+    p.sl-muted + p:not(.sl-muted) {
+        margin-top: 1rem;
+    }
+
+    > :last-child {
+        margin-bottom: 0;
     }
 }
 
